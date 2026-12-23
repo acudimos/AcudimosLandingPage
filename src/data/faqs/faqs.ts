@@ -1,70 +1,89 @@
-export const faqs = [
+import { COVERAGE } from "@/lib/site";
+
+export type Faq = {
+  question: string;
+  answer: string;
+  /** Solo lo usa faq-cards.tsx, el diseño anterior. */
+  tab?: string;
+  /** Orden en la página de inicio; sin él, solo sale en /preguntas-frecuentes. */
+  homeOrder?: number;
+};
+
+export const faqs: Faq[] = [
   {
-    question: "¿El servicio de cuidador es costoso?",
+    question: "¿Qué servicios prestan en casa?",
+    homeOrder: 1,
     answer:
-      "En Acudimos creemos que el cuidado digno debe estar al alcance de todos. Nuestros cuidadores son seleccionados y capacitados con rigor. Hemos hecho todo lo posible para que el servicio sea accesible y justo. Solo pagas por las horas efectivamente contratadas, sin cargos ocultos ni costos adicionales.",
+      "Enfermería (medicamentos, curaciones, sondas, controles), consulta con médico general, cuidado y acompañamiento por horas, y sesiones de educación en salud. No hacemos aseo general ni labores domésticas.",
   },
   {
     question:
-      "¿El servicio de cuidado es considerado atención de salud domiciliaria?",
+      "¿Y si mi familiar necesita una inyección, curación, cambio de pañal o baño asistido?",
+    homeOrder: 2,
     answer:
-      "No. Nuestro servicio no reemplaza los servicios médicos o de enfermería. En Acudimos ofrecemos acompañamiento humano y apoyo cotidiano con técnicos y auxiliares en cuidado del adulto mayor o gerontología, entrenados para acompañar con empatía. Los servicios de salud deben solicitarse a través del sistema médico o medicina prepagada.",
-  },
-  {
-    question:
-      "¿Y si mi familiar necesita una inyección, curación, masaje, cambio de pañal o baño asistido?",
-    answer:
-      "Esas actividades hacen parte de la atención clínica o de enfermería, por lo tanto no están incluidas en los servicios de Acudimos. Sin embargo, nuestros cuidadores pueden supervisar o acompañar durante estos procedimientos si los realiza un profesional autorizado o un familiar. Cuando detectamos la necesidad de atención médica, orientamos a la familia para contactar el servicio adecuado",
+      "En Acudimos contamos con servicios de aplicación de inyecciones y curaciones, realizados por personal de salud calificado y de acuerdo con las indicaciones médicas correspondientes. También brindamos apoyo en el cambio de pañal y el baño asistido, según las necesidades de cada persona. Para consultar disponibilidad y otros servicios, comunícate con nuestro equipo.",
   },
   {
     question: "¿Qué servicios no ofrece Acudimos?",
+    homeOrder: 3,
     answer:
-      "Nos especializamos en acompañamiento humano y apoyo no médico. No ofrecemos servicios de enfermería, atención médica ni labores de aseo general o doméstico. Nuestro objetivo es brindar compañía significativa, estimulación y bienestar emocional, sin reemplazar funciones de salud o limpieza.",
-  },
-  {
-    question: " ¿Es seguro contratar a un cuidador de Acudimos?",
-    answer:
-      "Tu tranquilidad es nuestra prioridad. Cada cuidador pasa por un proceso de selección riguroso: entrevista, visita domiciliaria, examen médico de ingreso y, en algunos casos, prueba de polígrafo. Garantizamos personas confiables, responsables y con verdadero sentido humano.",
+      "Acudimos sí ofrece servicios de enfermería y cuidado, dentro del alcance de su portafolio, como procedimientos básicos de enfermería, aplicación de inyecciones, curaciones, cambio de pañal y baño asistido. No somos una IPS ni prestamos servicios exclusivos de una IPS. Tampoco ofrecemos aseo general o doméstico ni labores de limpieza del hogar. Nuestro servicio se enfoca en el cuidado y bienestar de la persona.",
   },
   {
     question: "¿El servicio es solo para personas mayores?",
+    homeOrder: 4,
     answer:
-      "Nuestros usuarios principalmente son adultos mayores, sin embargo acompañamos personas de todas las edades que necesiten apoyo temporal o continuo, por ejemplo durante una recuperación transitoria, post operatorios, mínima discapacidad o cualquier situación donde se requiera compañía confiable y cercana.",
+      "Aunque acompañamos principalmente a personas mayores, nuestros servicios también están disponibles para personas de otras edades que necesiten apoyo temporal o continuo. Por ejemplo, durante una recuperación o el posoperatorio, o cuando una persona con discapacidad requiere acompañamiento y ayuda en sus actividades cotidianas.",
   },
   {
-    question: "¿Qué lugar ocupa el adulto mayor en Acudimos?",
+    question: "¿El transporte del cuidador está incluido en la tarifa?",
+    homeOrder: 5,
     answer:
-      "El adulto mayor está en el centro de nuestro propósito. Sabemos que gran parte de quienes confían en nosotros buscan acompañamiento para sus seres queridos mayores, por eso nuestros cuidadores reciben formación especializada para atenderlos con respeto y calidez.",
+      "El desplazamiento del cuidador hasta el lugar acordado para iniciar el servicio está incluido. Si se solicita acompañamiento a una cita médica u otro destino, la familia asume el transporte de la persona acompañada y del cuidador desde el lugar de encuentro hasta el destino, y de regreso al lugar de encuentro.",
   },
   {
-    question: "¿Dónde se ofrece el servicio?",
+    question: "¿Necesito orden médica?",
     answer:
-      "Principalmente en el hogar, porque creemos que el bienestar empieza en un entorno conocido y tranquilo. También acompañamos en hospitales, o cualquier lugar cuando la situación lo requiere.",
+      "Depende del servicio. El acompañamiento y la consulta médica no la necesitan. La aplicación de medicamentos, las sondas y otros procedimientos sí pueden requerirla. Al escribirnos te decimos qué hace falta en tu caso.",
+  },
+  {
+    question: "¿Qué puede tener recargo?",
+    answer:
+      "En los procedimientos de salud, la atención nocturna, dominical o festiva y el desplazamiento según la distancia. Los medicamentos, insumos especiales, oxígeno y dispositivos no incluidos se cotizan aparte. Pide el valor completo antes de confirmar.",
+  },
+  {
+    question: "¿A quién envían a mi casa?",
+    answer:
+      "Los cuidadores pasan por entrevista, visita domiciliaria, examen médico de ingreso y, en algunos casos, prueba de polígrafo. Los procedimientos de enfermería y la consulta los hace personal de salud.",
+  },
+  {
+    question: "¿Atienden emergencias vitales?",
+    homeOrder: 6,
+    answer:
+      "No reemplazamos una ambulancia ni un servicio de urgencias. Ante dolor en el pecho, dificultad para respirar, pérdida de conciencia o sangrado abundante, llama al 123.",
+  },
+  {
+    question: "¿Dónde se presta el servicio?",
+    answer:
+      `Atendemos en ${COVERAGE}, principalmente en casa. El acompañamiento también puede ser en hospitales, citas o cualquier lugar donde haga falta.`,
   },
   {
     question: "¿Puedo escoger el cuidador?",
     answer:
-      "Realizamos un proceso de selección muy cuidadoso para garantizar calidad, seguridad y empatía. Siempre escuchamos tus preferencias para asignar el cuidador que mejor se adapte a tu familia.",
+      "Escuchamos tus preferencias para asignar a la persona que mejor se adapte a ti o a tu familia. Contamos con hombres y mujeres de distintas edades.",
   },
   {
-    question: "¿Tienen cuidadores hombres y mujeres?",
+    question: "¿Puedo pedir que se respete una creencia religiosa?",
     answer:
-      "Sí. Contamos con hombres y mujeres de distintas edades y creencias, todos comprometidos con el mismo propósito: acompañar con respeto, calidez y profesionalismo.",
-  },
-  {
-    question:
-      "¿Puedo solicitar que el cuidador respete una creencia religiosa específica?",
-    answer:
-      "Claro. En Acudimos respetamos las creencias de cada persona, tanto de las familias como de nuestros cuidadores. Promovemos vínculos basados en el respeto mutuo y la empatía.",
+      "Claro. Respetamos las creencias de cada persona, tanto de las familias como de nuestro equipo.",
   },
   {
     question: "¿La familia debe ofrecer alimentación al cuidador?",
     answer:
-      "No es obligatorio. Nuestros cuidadores llevan su propia alimentación",
-  },
-  {
-    question: "¿El transporte del cuidador está incluido en la tarifa?",
-    answer:
-      "Sí, todo está incluido en la llegada del cuidador al sitio de ubicación del usuario, cualquier desplazamiento adicional del cuidador con el usuario será asumido por los familiares.",
+      "No es obligatorio. Nuestros cuidadores llevan su propia alimentación. Si la familia desea ofrecerles algo, puede hacerlo de manera voluntaria; lo recibirán con agradecimiento.",
   },
 ];
+
+export const homeFaqs = faqs
+  .filter((faq) => faq.homeOrder)
+  .sort((a, b) => a.homeOrder! - b.homeOrder!);
