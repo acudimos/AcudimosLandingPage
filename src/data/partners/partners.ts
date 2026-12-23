@@ -2,7 +2,7 @@ export const partners = [
   {
     id: 1,
     name: "Home Test Lab",
-    description: "Laboratorio de pruebas a domicilio",
+    description: "Toma de muestras de laboratorio a domicilio",
     url: "https://www.hometestlab.info/",
     logo: "/partners/htl.png",
   },
@@ -23,7 +23,7 @@ export const partners = [
   {
     id: 4,
     name: "Armonía VIP",
-    description: "Servicios de bienestar y cuidado",
+    description: "Hogar para personas mayores",
     url: "https://armoniavip.com/",
     logo: "/partners/armonia-vip.png",
   },

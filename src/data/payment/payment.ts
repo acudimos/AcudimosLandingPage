@@ -1,26 +1,3 @@
-import { CreditCard, Link as LinkIcon } from "lucide-react";
-
-export const paymentMethods = [
-  {
-    id: 1,
-    name: "Tarjeta de Crédito",
-    description: "Acepta todas las tarjetas de crédito principales",
-    icon: CreditCard,
-  },
-  {
-    id: 2,
-    name: "Tarjeta de Débito",
-    description: "Paga directamente desde tu cuenta bancaria",
-    icon: CreditCard,
-  },
-  {
-    id: 3,
-    name: "Link de Pago",
-    description: "Recibe un enlace seguro para pagar en línea",
-    icon: LinkIcon,
-  },
-];
-
 export const paymentLogos = [
   { name: "Visa", logo: "/payment/visa.png", width: 80, height: 50 },
   {
