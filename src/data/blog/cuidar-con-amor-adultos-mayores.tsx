@@ -94,15 +94,15 @@ export const content = (
       rutina en una experiencia positiva tanto para la familia como para el adulto mayor.
     </p>
 
-    <div className="bg-teal-50 border-l-4 border-teal-600 p-6 my-8 rounded-r-lg">
-      <p className="font-semibold text-teal-900 mb-2">
+    <div className="bg-butter p-6 my-8">
+      <p className="font-semibold text-ink mb-2">
         ¿Quieres saber cómo podemos acompañarte?
       </p>
-      <p className="text-teal-800">
+      <p className="text-ink">
         En Acudimos, creemos que cuidar es un acto de amor. Ofrecemos acompañamiento no médico personalizado 
         para que tus seres queridos vivan esta etapa con bienestar y dignidad.
       </p>
-      <p className="text-teal-800 mt-2 font-medium">
+      <p className="text-ink mt-2 font-medium">
         Contáctanos y descubre cómo podemos apoyarte.
       </p>
     </div>

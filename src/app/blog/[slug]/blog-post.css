@@ -1,144 +1,76 @@
+/* Texto largo del blog y de las páginas legales, con la paleta de la marca. */
 .blog-article {
-  color: #1f2937;
-  line-height: 1.75;
+  color: var(--color-ink);
+  font-size: var(--text-body);
+  line-height: 1.6;
 }
 
 .blog-article p {
-  font-size: 1.125rem;
-  line-height: 2rem;
   margin-bottom: 1.5rem;
-  color: #374151;
-  font-weight: 400;
-  letter-spacing: 0.01em;
 }
 
 .blog-article h2 {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: #111827;
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.25;
   margin-top: 3rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid #ccfbf1;
-  letter-spacing: -0.02em;
-  line-height: 1.3;
+  margin-bottom: 1rem;
 }
 
 .blog-article h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #111827;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
-  letter-spacing: -0.01em;
+  font-size: var(--text-body);
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
 }
 
-.blog-article ul {
+.blog-article ul,
+.blog-article ol {
   margin-bottom: 2rem;
-  margin-left: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
 .blog-article ul li {
-  font-size: 1.125rem;
-  color: #374151;
-  line-height: 1.75;
-  padding-left: 0.5rem;
   position: relative;
+  padding-left: 1.75rem;
 }
 
+/* El techo del logo como viñeta. */
 .blog-article ul li::before {
-  content: "✓";
+  content: "";
   position: absolute;
-  left: -1.5rem;
-  color: #0d9488;
-  font-weight: 700;
-  font-size: 1.2em;
+  left: 0.2rem;
+  top: 0.55em;
+  width: 0.55em;
+  height: 0.55em;
+  border-top: 3px solid var(--color-terra);
+  border-left: 3px solid var(--color-terra);
+  border-radius: 2px;
+  transform: rotate(45deg);
 }
 
-.blog-article blockquote {
-  border-left: 4px solid #0d9488;
+.blog-article ol {
+  list-style: decimal;
   padding-left: 1.5rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  margin-top: 2.5rem;
-  margin-bottom: 2.5rem;
-  font-style: italic;
-  font-size: 1.25rem;
-  color: #374151;
-  background-color: rgba(240, 253, 250, 0.3);
-  border-radius: 0 8px 8px 0;
-}
-
-.blog-article .bg-teal-50 {
-  border-radius: 0.5rem;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.blog-article .bg-gradient-to-r {
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-}
-
-.blog-article h2 + p {
-  margin-top: 1.5rem;
 }
 
 .blog-article a {
-  color: #0d9488;
+  color: var(--color-terra-deep);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
-  transition: all 0.2s ease;
+  text-underline-offset: 3px;
 }
 
 .blog-article a:hover {
-  color: #0f766e;
-  text-decoration-color: #0d9488;
+  color: var(--color-ink);
 }
 
 .blog-article strong,
 .blog-article b {
   font-weight: 600;
-  color: #111827;
-}
-
-.blog-article em,
-.blog-article i {
-  font-style: italic;
-  color: #1f2937;
 }
 
 .blog-article > *:first-child {
   margin-top: 0;
-}
-
-.blog-article > *:last-child {
-  margin-bottom: 0;
-}
-
-@media (max-width: 768px) {
-  .blog-article p {
-    font-size: 1rem;
-    line-height: 1.75rem;
-  }
-
-  .blog-article h2 {
-    font-size: 1.5rem;
-    margin-top: 2.5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .blog-article h3 {
-    font-size: 1.25rem;
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .blog-article blockquote {
-    font-size: 1.125rem;
-    padding-left: 1rem;
-  }
 }

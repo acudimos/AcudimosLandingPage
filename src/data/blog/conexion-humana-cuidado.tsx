@@ -15,7 +15,7 @@ export const content = (
       el propósito, y con él, el sentido de compartir, de acompañar, de vivir con otros.
     </p>
 
-    <blockquote className="border-l-4 border-teal-600 pl-6 py-2 my-8 italic text-xl text-gray-700">
+    <blockquote className="border-l-4 border-terra pl-6 py-2 my-8 text-xl text-ink">
       &ldquo;Antes que cualquier función o rol, somos seres humanos. En ese olvido se diluye el propósito, 
       y con él, el sentido de compartir, de acompañar, de vivir con otros.&rdquo;
     </blockquote>
@@ -46,11 +46,11 @@ export const content = (
       convertirse en un espacio de encuentro, de crecimiento y de humanidad compartida.
     </p>
 
-    <div className="bg-gradient-to-r from-teal-50 to-blue-50 p-8 my-8 rounded-lg shadow-sm">
-      <h3 className="text-2xl font-bold text-gray-900 mb-4">
+    <div className="bg-butter p-8 my-8">
+      <h3 className="text-2xl font-bold text-ink mb-4">
         El verdadero significado del cuidado
       </h3>
-      <p className="text-gray-700 text-lg leading-relaxed">
+      <p className="text-ink text-lg leading-relaxed">
         Porque cuidar, al final, no es solo acompañar el paso del tiempo: es recordarle al otro —y recordarnos 
         a nosotros mismos— quiénes fuimos, quiénes somos y quiénes todavía queremos ser.
       </p>

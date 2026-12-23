@@ -10,6 +10,8 @@ export interface BlogPost {
   image: string;
   author: string;
   date: string;
+  /** La misma fecha en formato ISO, para Google. */
+  isoDate: string;
   content: React.ReactNode;
 }
 
@@ -23,6 +25,7 @@ export const blogPosts: BlogPost[] = [
     image: "/services/service2.jpg",
     author: "Equipo Acudimos",
     date: "1 Nov 2025",
+    isoDate: "2025-11-01",
     content: cuidarConAmorContent
   },
   {
@@ -34,6 +37,7 @@ export const blogPosts: BlogPost[] = [
     image: "/services/service1.jpg",
     author: "Equipo Acudimos",
     date: "1 Nov 2025",
+    isoDate: "2025-11-01",
     content: conexionHumanaContent
   }
 ];
