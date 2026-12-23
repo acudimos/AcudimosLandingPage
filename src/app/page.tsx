@@ -1,20 +1,19 @@
-import { AboutSection } from "@/components/about-section";
-import { BlogSection } from "@/components/blog-section";
-import { ContactSection } from "@/components/contact-section";
-import { FAQSection } from "@/components/faq-section";
+import { BlogList } from "@/components/blog-list";
+import { CtaBand } from "@/components/cta-band";
+import { FaqOpen } from "@/components/faq-open";
 import { Footer } from "@/components/footer";
-import { HeroSection } from "@/components/hero-section";
+import { HeroMosaic } from "@/components/hero-mosaic";
+import { HowItWorks } from "@/components/how-it-works";
 import { Navbar } from "@/components/navbar";
-import { PartnersSection } from "@/components/partners-section";
-import { PaymentMethodsSection } from "@/components/payment-methods-section";
-import { PQRSSection } from "@/components/pqrs-section";
-import { ServicesSection } from "@/components/services-section";
+import { PartnersList } from "@/components/partners-list";
+import { PaymentsBoard } from "@/components/payments-board";
+import { ServicePicker } from "@/components/service-picker";
+import { JsonLd } from "@/components/json-ld";
+import { CITIES, CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cuidado domiciliario para adultos mayores en Colombia",
-  description:
-    "Servicios de cuidado domiciliario y acompañamiento para adultos mayores en Colombia. Agenda atención personalizada con Acudimos.",
   alternates: {
     canonical: "/",
   },
@@ -22,20 +21,33 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <>
+      {/* Organization y no MedicalBusiness: Acudimos aclara en sus preguntas que no es una IPS. */}
+      <JsonLd
+        data={{
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#acudimos`,
+          name: "Acudimos",
+          url: SITE_URL,
+          logo: `${SITE_URL}/logo/logo-refactor.png`,
+          email: CONTACT_EMAIL,
+          telephone: `+${WHATSAPP_NUMBER}`,
+          areaServed: CITIES.map((name) => ({ "@type": "City", name })),
+          sameAs: ["https://www.instagram.com/acudimos_adultos"],
+        }}
+      />
       <Navbar />
       <main>
-        <HeroSection />
-        {/* <AboutSection /> */}
-        <ServicesSection />
-        <BlogSection />
-        <FAQSection />
-        <PartnersSection />
-        <ContactSection />
-        <PQRSSection />
-        <PaymentMethodsSection />
+        <HeroMosaic />
+        <ServicePicker />
+        <HowItWorks />
+        <FaqOpen />
+        <BlogList />
+        <PartnersList />
+        <PaymentsBoard />
+        <CtaBand />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
