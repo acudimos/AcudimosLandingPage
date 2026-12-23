@@ -1,45 +1,51 @@
 import { Analytics } from "@vercel/analytics/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
+import { Reveal } from "@/components/reveal";
+import { COVERAGE, SITE_URL } from "@/lib/site";
 
 import type { Metadata } from "next";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Chillax (Fontshare, licencia ITF Free Font: uso comercial permitido).
+const chillax = localFont({
+  variable: "--font-chillax",
+  src: [
+    { path: "./fonts/chillax-400.woff2", weight: "400" },
+    { path: "./fonts/chillax-500.woff2", weight: "500" },
+    { path: "./fonts/chillax-600.woff2", weight: "600" },
+  ],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const TITLE = `Médico a domicilio y enfermería en casa en ${COVERAGE}`;
+const DESCRIPTION =
+  `Médico a domicilio, procedimientos de enfermería, bomba de analgesia y cuidado en casa en ${COVERAGE}. Elige lo que necesitas y pídelo por WhatsApp.`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Cuidado domiciliario para adultos mayores en Colombia | Acudimos",
+    default: `${TITLE} | Acudimos`,
     template: "%s | Acudimos",
   },
   description:
-    "Cuidado domiciliario profesional para adultos mayores en Colombia. En Acudimos brindamos acompañamiento humano, atención personalizada y bienestar para tu familia.",
+    DESCRIPTION,
   keywords: [
-    "cuidado domiciliario",
-    "adultos mayores",
-    "acompañamiento en casa",
-    "servicios de cuidado en Colombia",
-    "cuidador domiciliario",
+    "salud a domicilio",
+    "enfermería en casa",
+    "médico a domicilio",
+    "curaciones a domicilio",
+    "bomba de analgesia",
+    "cuidadora por horas",
+    "cuidado del adulto mayor",
     "Acudimos",
   ],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Cuidado domiciliario para adultos mayores en Colombia | Acudimos",
+    title: `${TITLE} | Acudimos`,
     description:
-      "Cuidado domiciliario profesional para adultos mayores en Colombia con atención personalizada y acompañamiento humano.",
+      DESCRIPTION,
     url: "/",
     siteName: "Acudimos",
     locale: "es_CO",
@@ -53,9 +59,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cuidado domiciliario para adultos mayores en Colombia | Acudimos",
+    title: `${TITLE} | Acudimos`,
     description:
-      "Cuidado domiciliario profesional para adultos mayores en Colombia con atención personalizada y acompañamiento humano.",
+      DESCRIPTION,
     images: ["/logo/logo-refactor.png"],
   },
 };
@@ -66,9 +72,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <head>
-        <Script>
+        {/* Las entradas animadas solo ocultan contenido si el JS corre. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <Script id="gtm">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -79,13 +87,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased overflow-x-hidden`}
+        className={`${chillax.variable} font-sans bg-ground text-ink antialiased overflow-x-clip`}
       >
         <noscript>
           <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5G387ZS8" height="0" width="0" style={{ display: "none", visibility: "hidden" }}>
           </iframe>
         </noscript>
         {children}
+        <Reveal />
         <Analytics />
       </body>
     </html>

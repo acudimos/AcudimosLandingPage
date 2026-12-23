@@ -5,7 +5,26 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-chillax);
+
+  /* Marca Acudimos */
+  --color-ink: #22303a;
+  --color-ink-soft: #4a5862;
+  --color-ground: #ffffff;
+  --color-mist: #eef0f1;
+  --color-slate: #586c78;
+  --color-terra: #d8845f;
+  --color-terra-deep: #a85a36;
+  --color-sand: #ddac8c;
+  --color-butter: #fbe7b7;
+  --color-stone: #cac8bf;
+
+  /* Cinco pasos de tipo */
+  --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --text-display: clamp(2.5rem, 0.5rem + 5.6vw, 6.25rem);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -140,3 +159,67 @@
     transform: translateY(0);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/*  El motivo: el techo del logo                                       */
+/* ------------------------------------------------------------------ */
+
+/* Una casa: pendientes de 45° si --roof = (ancho / 2) / alto. */
+.shape-house {
+  clip-path: polygon(50% 0, 100% var(--roof, 40%), 100% 100%, 0 100%, 0 var(--roof, 40%));
+}
+
+/* El mismo ángulo de 90° del techo, girado: el botón apunta hacia adelante. */
+.btn-roof {
+  clip-path: polygon(0 0, calc(100% - 0.95em) 0, 100% 50%, calc(100% - 0.95em) 100%, 0 100%);
+  padding-right: 2.1em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Movimiento: el estado oculto solo existe si hay JS y se permite    */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  html.js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Lo que lleva foto solo aparece: las imágenes no se desplazan. */
+  html.js [data-reveal]:has(img) { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line-mask > span { animation: line-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero-support { animation: fadeInUp 0.7s ease-out 0.4s both; }
+}
+/* Cada línea del título sube desde su propia base. El relleno deja ver las colas de la letra. */
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.line-mask > span { display: block; }
+@keyframes line-up {
+  from { transform: translateY(115%); }
+  to { transform: none; }
+}
+
+
+/* Un solo par de márgenes exteriores para todo el sitio. */
+@utility frame {
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Ficha de archivo: cuerpo y pestaña son una sola forma. */
+.tab-card {
+  clip-path: polygon(
+    var(--tx) 0, calc(var(--tx) + var(--tw)) 0, calc(var(--tx) + var(--tw)) 40px,
+    100% 40px, 100% 100%, 0 100%, 0 40px, var(--tx) 40px
+  );
+}
+
