@@ -1,17 +1,15 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/whatsapp";
 import emailjs from "@emailjs/browser";
 import {
     AlertCircle,
     CheckCircle,
     Mail,
-    MessageSquare,
     Phone,
 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 const SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_CONFIG_SERVICE_ID!;
 const TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_CONFIG_TEMPLATE_ID!;
@@ -27,6 +25,7 @@ export function PQRSSection() {
     subject: "",
     message: "",
   });
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
 
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
@@ -67,6 +66,8 @@ export function PQRSSection() {
           message: formData.message,
           reply_to: formData.email,
           type: formData.type,
+          // Prueba de la autorización (Ley 1581 de 2012)
+          data_authorization: `Aceptada el ${new Date().toLocaleString("es-CO", { timeZone: "America/Bogota" })}`,
         },
         PUBLIC_KEY,
       );
@@ -81,6 +82,7 @@ export function PQRSSection() {
         subject: "",
         message: "",
       });
+      setAcceptedPrivacy(false);
 
       setTimeout(() => setSubmitted(false), 5000);
     } catch (error) {
@@ -91,77 +93,10 @@ export function PQRSSection() {
     }
   };
 
-  const pqrsTypes = [
-    {
-      id: "peticion",
-      label: "Petición",
-      description: "Solicitudes de servicios o información",
-      icon: MessageSquare,
-    },
-    {
-      id: "queja",
-      label: "Queja",
-      description: "Insatisfacción con nuestros servicios",
-      icon: Mail,
-    },
-    {
-      id: "reclamo",
-      label: "Reclamo",
-      description: "Solicitud de compensación o reparación",
-      icon: Phone,
-    },
-    {
-      id: "sugerencia",
-      label: "Sugerencia",
-      description: "Recomendaciones para mejorar",
-      icon: CheckCircle,
-    },
-  ];
-
   return (
-    <section id="pqrs" className="py-20 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <Badge className="mb-4 bg-[#d8845f] text-white hover:bg-[#ddac8c] rounded-full px-4 py-1 border-0">
-            Tu Voz es Importante
-          </Badge>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Peticiones, Quejas, Reclamos
-            <br />
-            <span className="text-[#d8845f]">y Sugerencias</span>
-          </h2>
-          <p className="text-gray-600 max-w-3xl mx-auto text-lg">
-            En Acudimos valoramos tu opinión y queremos escucharte. Envíanos tus
-            PQRS y nos comprometemos a responder en el menor tiempo posible.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-4 gap-6 mb-16">
-          {pqrsTypes.map((type) => {
-            const Icon = type.icon;
-            return (
-              <Card
-                key={type.id}
-                className="border-gray-200 hover:shadow-lg transition-shadow"
-              >
-                <CardContent className="pt-6">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="p-3 bg-[#f5ede6] rounded-full mb-4">
-                      <Icon className="w-6 h-6 text-[#d8845f]" />
-                    </div>
-                    <h3 className="font-bold text-gray-900 mb-2">
-                      {type.label}
-                    </h3>
-                    <p className="text-sm text-gray-600">{type.description}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-        <div className="max-w-2xl mx-auto">
-          <Card className="border-gray-200">
-            <CardContent className="p-8">
+    <section id="pqrs" className="frame pb-28 lg:pb-40">
+      <div data-reveal className="max-w-2xl mx-auto">
+        <div className="bg-mist p-6 lg:p-10">
               {submitted && (
                 <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
                   <div className="flex items-center gap-2 text-green-700">
@@ -180,7 +115,7 @@ export function PQRSSection() {
                       <p className="font-semibold mb-1">
                         Error al enviar tu PQRS
                       </p>
-                      <p className="text-sm">
+                      <p className="text-body">
                         Lo sentimos, hubo un problema al enviar tu solicitud.
                         Por favor, intenta nuevamente o contáctanos
                         directamente.
@@ -193,7 +128,7 @@ export function PQRSSection() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Nombre Completo
                   </label>
@@ -205,14 +140,14 @@ export function PQRSSection() {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
                     placeholder="Tu nombre"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Correo Electrónico
                   </label>
@@ -224,14 +159,14 @@ export function PQRSSection() {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
                     placeholder="tu@email.com"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="identification"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Numero de Identificación
                   </label>
@@ -243,14 +178,14 @@ export function PQRSSection() {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
                     placeholder="1234567890"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="phone"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Teléfono
                   </label>
@@ -262,14 +197,14 @@ export function PQRSSection() {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
                     placeholder="+57 300 000 0000"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="type"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Tipo de Solicitud
                   </label>
@@ -279,7 +214,7 @@ export function PQRSSection() {
                     value={formData.type}
                     onChange={handleChange}
                     disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
                   >
                     <option value="peticion">Petición</option>
                     <option value="queja">Queja</option>
@@ -290,7 +225,7 @@ export function PQRSSection() {
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Asunto
                   </label>
@@ -302,14 +237,14 @@ export function PQRSSection() {
                     onChange={handleChange}
                     required
                     disabled={isSubmitting}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition disabled:bg-gray-100 disabled:cursor-not-allowed"
                     placeholder="Asunto de tu solicitud"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-medium text-gray-700 mb-2"
+                    className="block text-body font-medium text-ink mb-2"
                   >
                     Mensaje
                   </label>
@@ -321,14 +256,45 @@ export function PQRSSection() {
                     required
                     disabled={isSubmitting}
                     rows={5}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#d8845f] focus:border-transparent outline-none transition resize-none disabled:bg-gray-100 disabled:cursor-not-allowed"
+                    className="w-full px-4 py-2 border border-ink-soft bg-ground focus:ring-2 focus:ring-terra focus:border-transparent outline-none transition resize-none disabled:bg-gray-100 disabled:cursor-not-allowed"
                     placeholder="Cuéntanos con detalle tu solicitud..."
                   />
+                </div>
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    id="data-authorization"
+                    checked={acceptedPrivacy}
+                    onChange={(e) => setAcceptedPrivacy(e.target.checked)}
+                    required
+                    disabled={isSubmitting}
+                    className="mt-1 h-4 w-4 flex-shrink-0 accent-terra"
+                  />
+                  <label
+                    htmlFor="data-authorization"
+                    className="text-body text-ink"
+                  >
+                    Autorizo de manera previa, expresa e informada a Acudimos
+                    para tratar mis datos personales con el fin de gestionar
+                    esta solicitud, conforme a la{" "}
+                    <Link
+                      href="/privacidad"
+                      target="_blank"
+                      className="text-ink font-medium underline"
+                    >
+                      Política de Tratamiento de Datos Personales
+                    </Link>
+                    . Consulta también los{" "}
+                    <Link href="/terminos" target="_blank" className="text-ink font-medium underline">
+                      Términos y Condiciones
+                    </Link>
+                    .
+                  </label>
                 </div>
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#d8845f] hover:bg-[#c76b47] text-white font-semibold py-3 rounded-lg transition disabled:bg-gray-400 disabled:cursor-not-allowed"
+                  className="w-full bg-terra hover:bg-ink hover:text-ground text-ink font-semibold py-3 h-auto rounded-none text-body transition disabled:bg-stone disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center justify-center gap-2">
@@ -360,16 +326,16 @@ export function PQRSSection() {
                 </Button>
               </form>
 
-              <div className="mt-8 pt-8 border-t border-gray-200">
-                <p className="text-sm text-gray-600 text-center">
+              <div className="mt-10">
+                <p className="text-body text-ink">
                   También puedes contactarnos directamente:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4 mt-4">
                   <a
                     href="mailto:info@acudimosadultos.com"
-                    className="flex items-center justify-center gap-2 p-3 bg-gray-50 rounded-lg hover:bg-[#f5ede6] transition text-gray-700 text-sm"
+                    className="flex items-center justify-center gap-2 p-3 bg-ground hover:bg-butter transition text-ink text-body"
                   >
-                    <Mail className="w-4 h-4 text-[#d8845f]" />
+                    <Mail className="w-4 h-4 text-terra-deep" />
                     info@acudimosadultos.com
                   </a>
                   <a
@@ -379,15 +345,13 @@ export function PQRSSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-gtag-conversion="whatsapp"
-                    className="flex items-center justify-center gap-2 p-3 bg-gray-50 rounded-lg hover:bg-[#f5ede6] transition text-gray-700 text-sm btn-wpp"
+                    className="flex items-center justify-center gap-2 p-3 bg-ground hover:bg-butter transition text-ink text-body btn-wpp"
                   >
-                    <Phone className="w-4 h-4 text-[#d8845f]" />
+                    <Phone className="w-4 h-4 text-terra-deep" />
                     {WHATSAPP_DISPLAY}
                   </a>
                 </div>
               </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </section>
